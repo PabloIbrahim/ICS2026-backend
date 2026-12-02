@@ -16,6 +16,14 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     private readonly SqliteConnection _applicationConnection;
     private readonly SqliteConnection _identityConnection;
 
+    static CustomWebApplicationFactory()
+    {
+        // Clave ficticia exclusiva del proceso de pruebas.
+        Environment.SetEnvironmentVariable(
+            "Jwt__Key",
+            "integration-tests-only-key-not-for-production-2026");
+    }
+
     public CustomWebApplicationFactory()
     {
         _applicationConnection =
