@@ -79,7 +79,18 @@ jobs:
             --no-build \
             --collect:"XPlat Code Coverage" \
             -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
-
+      
+      - name: Conservar informes OpenCover
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cobertura-opencover-${{ github.run_number }}
+          path: |
+            **/coverage.opencover.xml
+          if-no-files-found: warn
+          retention-days: 30
+          
       - name: Renovar autenticacion con SonarQube Cloud para finalizar
         uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
         id: sonar-auth-end
