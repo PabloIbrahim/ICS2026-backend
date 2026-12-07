@@ -67,6 +67,7 @@ jobs:
             /k:"PabloIbrahim_ICS2026-backend" \
             /o:"pabloibrahim" \
             /d:sonar.token="${{ steps.sonar-auth.outputs.sonar-token }}" \
+            /d:sonar.sourceEncoding="UTF-8" \
             /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
 
       - name: Compilar solucion
